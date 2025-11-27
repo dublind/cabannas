@@ -1,0 +1,9 @@
+2025-11-10 16:53:46 [ERROR] rupert: Error al validar credenciales de cliente: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-11-10 16:54:26 [ERROR] clanker: Error al validar credenciales de cliente: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-11-10 16:59:53 [INFO] clanker: SISTEMA DE GESTIÓN DE CABAÑAS
+2025-11-10 17:00:20 [ERROR] clanker: Error al validar credenciales de cliente: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-11-10 17:00:20 [INFO] clanker: SISTEMA DE GESTIÓN DE CABAÑAS
+2025-11-10 17:04:42 [INFO] clanker: SISTEMA DE GESTIÓN DE CABAÑAS
+2025-11-10 17:04:46 [ERROR] clanker: Error al validar credenciales de cliente: (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-11-10 17:04:46 [INFO] clanker: SISTEMA DE GESTIÓN DE CABAÑAS
+2025-11-10 17:31:29 [INFO] clanker: 127.0.0.1

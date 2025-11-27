@@ -1,0 +1,85 @@
+{% extends 'cabanas/base.html' %}
+
+{% block title %}¡Bienvenido a Cabañas Rupert!{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    
+                    <h2 class="text-success mb-3">¡Registro Exitoso!</h2>
+                    
+                    <p class="lead text-muted mb-4">
+                        Tu cuenta ha sido creada correctamente.<br>
+                        ¡Bienvenido a la familia Cabañas Rupert!
+                    </p>
+                    
+                    <div class="bg-light p-4 rounded mb-4">
+                        <h5 class="mb-3"><i class="fas fa-info-circle text-primary"></i> Próximos Pasos</h5>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2">
+                                <i class="fas fa-arrow-right text-success me-2"></i>
+                                Inicia sesión con tus credenciales
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-arrow-right text-success me-2"></i>
+                                Explora nuestras cabañas disponibles
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-arrow-right text-success me-2"></i>
+                                Realiza tu primera reserva
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'client_login' %}" class="btn btn-success btn-lg">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-home"></i> Volver al Inicio
+                        </a>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-envelope"></i> 
+                            Te hemos enviado un email de confirmación
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta de Beneficios -->
+            <div class="card mt-4 border-primary">
+                <div class="card-header bg-primary text-white text-center">
+                    <h5 class="mb-0"><i class="fas fa-gift"></i> Beneficios de Registro</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <i class="fas fa-percent text-success fa-2x mb-2"></i>
+                            <p class="small mb-0"><strong>Descuentos</strong><br>Exclusivos</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fas fa-calendar-check text-info fa-2x mb-2"></i>
+                            <p class="small mb-0"><strong>Reservas</strong><br>Prioritarias</p>
+                        </div>
+                        <div class="col-4">
+                            <i class="fas fa-star text-warning fa-2x mb-2"></i>
+                            <p class="small mb-0"><strong>Programa</strong><br>de Lealtad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

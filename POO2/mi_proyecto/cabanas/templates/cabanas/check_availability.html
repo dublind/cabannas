@@ -1,0 +1,87 @@
+{% extends 'cabanas/base.html' %}
+
+{% block title %}Verificar Disponibilidad{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white text-center">
+                    <h4><i class="fas fa-calendar-check"></i> Verificar Disponibilidad</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="start_date" class="form-label">Fecha de Ingreso</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date" 
+                                       min="{% now 'Y-m-d' %}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="end_date" class="form-label">Fecha de Salida</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date" 
+                                       min="{% now 'Y-m-d' %}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="guests" class="form-label">Número de Huéspedes</label>
+                            <select class="form-select" id="guests" name="guests" required>
+                                <option value="">Selecciona...</option>
+                                <option value="1">1 persona</option>
+                                <option value="2">2 personas</option>
+                                <option value="3">3 personas</option>
+                                <option value="4">4 personas</option>
+                                <option value="5">5 personas</option>
+                                <option value="6">6 personas</option>
+                                <option value="7">7 personas</option>
+                                <option value="8">8 personas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-search"></i> Buscar Cabañas Disponibles
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle"></i> Información</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success"></i> Contamos con 8 cabañas de diferentes capacidades</li>
+                        <li><i class="fas fa-check text-success"></i> Todas las cabañas incluyen WiFi gratuito</li>
+                        <li><i class="fas fa-check text-success"></i> Check-in: 15:00 hrs | Check-out: 11:00 hrs</li>
+                        <li><i class="fas fa-check text-success"></i> Precios incluyen IVA</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Validar que fecha de salida sea posterior a fecha de ingreso
+document.getElementById('start_date').addEventListener('change', function() {
+    const startDate = new Date(this.value);
+    const endDateInput = document.getElementById('end_date');
+    
+    // Establecer fecha mínima para salida (día siguiente)
+    const minEndDate = new Date(startDate);
+    minEndDate.setDate(minEndDate.getDate() + 1);
+    
+    endDateInput.min = minEndDate.toISOString().split('T')[0];
+    
+    // Si la fecha de salida actual es anterior, limpiarla
+    if (endDateInput.value && new Date(endDateInput.value) <= startDate) {
+        endDateInput.value = '';
+    }
+});
+</script>
+{% endblock %}

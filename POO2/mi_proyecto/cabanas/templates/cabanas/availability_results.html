@@ -1,0 +1,120 @@
+{% extends 'cabanas/base.html' %}
+
+{% block title %}Resultados de Disponibilidad{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2><i class="fas fa-search"></i> Resultados de Búsqueda</h2>
+            <p class="lead">
+                Cabañas disponibles del {{ start_date|date:"d/m/Y" }} al {{ end_date|date:"d/m/Y" }} 
+                para {{ guests }} huésped{{ guests|pluralize:"es" }} ({{ nights }} noche{{ nights|pluralize:"s" }})
+            </p>
+        </div>
+    </div>
+
+    {% if available_cabins %}
+        <div class="row">
+            {% for cabin in available_cabins %}
+            <div class="col-lg-6 mb-4">
+                <div class="card h-100 card-hover">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">
+                                <i class="fas fa-home"></i> Cabaña {{ cabin.id }}
+                            </h5>
+                            <span class="badge bg-success">{{ cabin.status }}</span>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-muted">Capacidad</small>
+                                <p class="mb-0"><i class="fas fa-users"></i> {{ cabin.capacity }} personas</p>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Precio por noche</small>
+                                <p class="mb-0 fw-bold">${{ cabin.price|floatformat:0 }}</p>
+                            </div>
+                        </div>
+                        
+                        {% if cabin.description %}
+                            <p class="card-text">{{ cabin.description }}</p>
+                        {% endif %}
+                        
+                        {% if cabin.amenities %}
+                            <div class="mb-3">
+                                <small class="text-muted">Comodidades:</small>
+                                <p class="mb-0">{{ cabin.amenities }}</p>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="price-summary bg-light p-3 rounded mb-3">
+                            <div class="row">
+                                <div class="col-8">
+                                    <strong>Total {{ nights }} noche{{ nights|pluralize:"s" }}:</strong>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <strong class="text-success">
+                                        ${% widthratio cabin.price 1 nights %}
+                                    </strong>
+                                </div>
+                            </div>
+                            <small class="text-muted">Impuestos incluidos</small>
+                        </div>
+                        
+                        {% if request.session.client_id %}
+                            <form method="post" action="{% url 'make_reservation' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="cabin_id" value="{{ cabin.id }}">
+                                <input type="hidden" name="start_date" value="{{ start_date|date:'Y-m-d' }}">
+                                <input type="hidden" name="end_date" value="{{ end_date|date:'Y-m-d' }}">
+                                <input type="hidden" name="guests" value="{{ guests }}">
+                                
+                                <button type="submit" class="btn btn-success btn-lg w-100">
+                                    <i class="fas fa-calendar-plus"></i> Reservar Ahora
+                                </button>
+                            </form>
+                        {% else %}
+                            <div class="text-center">
+                                <p class="text-muted mb-2">Para reservar, debes iniciar sesión</p>
+                                <a href="{% url 'client_login' %}" class="btn btn-primary">
+                                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="{% url 'check_availability' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> Nueva Búsqueda
+                </a>
+            </div>
+        </div>
+        
+    {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="card text-center">
+                    <div class="card-body py-5">
+                        <i class="fas fa-sad-cry fa-3x text-muted mb-3"></i>
+                        <h4>No hay cabañas disponibles</h4>
+                        <p class="text-muted">
+                            No encontramos cabañas disponibles para las fechas seleccionadas.
+                            Prueba con otras fechas o reduce el número de huéspedes.
+                        </p>
+                        <a href="{% url 'check_availability' %}" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Buscar Nuevamente
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
